@@ -8,6 +8,6 @@ import {Path} from "@std::path/struct.aloe"
 # errors: [PathResolve]
 ##
 fun open(path){
-    native_path = __path(path)?;
+    let native_path = __ntv("Path",path)?;
     Path(native_path)
 }

@@ -7,6 +7,6 @@ import {Command} from "@std::process/command/struct.aloe";
 # errors: []
 ##
 fun new(program_path){
-    let native_command = __cmd(program_path);
+    let native_command = __ntv("Command",program_path);
     Command(native_command)
 }

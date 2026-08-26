@@ -8,7 +8,7 @@ struct NonBlockingTCPConn{
     ##
     # NonBlockingTCPConn.read()? -> Future(buffer)
     # reads maximal 1024 bytes, and returns it as a buffer.
-    # panics: []
+    # panics: [WrongArgumentType, WrongArgumentCount]
     # errors: [SocketRead]
     ##
     fun read(this){

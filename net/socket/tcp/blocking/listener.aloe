@@ -34,7 +34,7 @@ struct TCPListener{
     ##
     # TCPListener.accept()? -> TCPConn
     # returns a new tcp connection. Blocks if the server's 'is_blocking' attribute is true. Otherwise, returns SocketAcceptError.
-    # panics: []
+    # panics: [WrongArgumentType, WrongArgumentCount]
     # errors: [SocketAccept]
     ##
     fun accept(this){

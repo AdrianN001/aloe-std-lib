@@ -9,7 +9,7 @@ import {NonBlockingUDPSocket} from "@std::net/socket/udp/non_blocking/socket.alo
 # errors: [SocketBind]
 ##
 fun bind(addr, port){
-    let native_connection = __udp_bind(addr, port)?;
+    let native_connection = __ntv("UDPSocket", addr, port)?;
     UDPSocket(native_connection)
 }
 
@@ -20,6 +20,6 @@ fun bind(addr, port){
 # errors: [SocketBind]
 ##
 async fun bind_async(addr, port){
-    let native_connection = __audp_bind(addr, port)?;
+    let native_connection = __ntv("AUDPSocket",addr, port)?;
     NonBlockingUDPSocket(native_connection)
 }

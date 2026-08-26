@@ -12,7 +12,7 @@ import {NonBlockingTCPConn} from "@std::net/socket/tcp/non_blocking/connection.a
 # errors: [SocketBind]
 ##
 fun bind(addr, port){
-    let native_listener = __tcp_bind(addr, port)?;
+    let native_listener = __ntv("TCPListener", addr, port)?;
     TCPListener(native_listener) 
 }
 
@@ -23,7 +23,7 @@ fun bind(addr, port){
 # errors: [SocketConnect]
 ##
 fun connect(addr, port){
-    let native_connection = __tcp_connect(addr, port)?;
+    let native_connection = __ntv("TCPSocket",addr, port)?;
     TCPConn(native_connection)
 }
 
@@ -34,7 +34,7 @@ fun connect(addr, port){
 # errors: [SocketBind]
 ##
 async fun bind_async(addr, port){
-    let native_listener = __atcp_bind(addr, port)?;
+    let native_listener = __ntv("ATCPListener", addr, port)?;
     NonBlockingTCPListener(native_listener)
 }
 
@@ -45,6 +45,6 @@ async fun bind_async(addr, port){
 # errors: [SocketConnect]
 ##
 async fun connect_async(addr, port){
-    let native_connection = __atcp_connect(addr, port)?;
+    let native_connection = __ntv("ATCPSocket",addr, port)?;
     NonBlockingTCPConn(native_connection)
 }

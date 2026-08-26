@@ -24,7 +24,7 @@ struct NonBlockingUDPSocket{
     ##
     # NonBlockingUDPSocket.recv_from_async()? -> Future([buffer, str])
     # reads maximal 1024 bytes, and returns a buffer, and the sender address.
-    # panics: []
+    # panics: [WrongArgumentType, WrongArgumentCount]
     # errors: [SocketRead]
     ##
     async fun recv_from_async(this){

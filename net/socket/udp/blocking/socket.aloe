@@ -34,7 +34,7 @@ struct UDPSocket{
     ##
     # UDPSocket.recv_from()? -> [buffer, str]
     # reads maximal 1024 bytes, and returns a buffer, and the sender address.
-    # panics: []
+    # panics: [WrongArgumentType, WrongArgumentCount]
     # errors: [SocketRead]
     ##
     fun recv_from(this){
