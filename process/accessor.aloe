@@ -1,3 +1,4 @@
+import {_exit, _args, _pid} from "@std::_sys" into _sys;
 
 ##
 # process::exit(exit_code: int)
@@ -6,7 +7,7 @@
 # errors: []
 ##
 fun exit(exit_code){
-    __exit(exit_code)
+    _sys::_exit(exit_code)
 }
 
 ##
@@ -16,7 +17,7 @@ fun exit(exit_code){
 # errors: []
 ##
 fun pid(){
-    __pid()
+    _sys::_pid()
 }
 
 ##
@@ -26,5 +27,5 @@ fun pid(){
 # errors: []
 ##
 fun args(){
-    __args()
+    _sys::_args()
 }

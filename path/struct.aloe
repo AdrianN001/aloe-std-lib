@@ -22,6 +22,14 @@ struct Path{
     }
 
     ##
+    # Path.exists -> bool
+    # returns true, if the path exists.
+    ##
+    fun exists(this){
+        this.__native_path.exists;
+    }
+
+    ##
     # Path.is_file -> bool
     # returns true, if the path points to a file.
     ##
@@ -40,7 +48,7 @@ struct Path{
     ##
     # Path.as_absolute()? -> Path
     # returns a new path, with the path being absolute.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [PathResolve]
     ##
     fun as_absolute(this){
@@ -50,7 +58,7 @@ struct Path{
     ##
     # Path.get_parent()? -> Path
     # returns the parent of the current path. If the path has no parent, returns root.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors:  [PathParentResolve,PathResolve]
     ##
     fun get_parent(this){
@@ -60,8 +68,8 @@ struct Path{
     ##
     # Path.get_children()? -> [Path]
     # returns a list of Path objects, each of them is a child of the current path.
-    # panics: [WrongArgumentType, WrongArgumentCount]
-    # errors: [PathChildrenResolve, PathResolve]
+    # panics: [WrongArgumentCount]
+    # errors: [PathChildResolve, PathResolve]
     ##
     fun get_children(this){
         this.__native_path.children()
@@ -70,7 +78,7 @@ struct Path{
     ##
     # Path.as_str() -> str
     # returns a string representation of the parent.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: []
     ##
     fun as_str(this){

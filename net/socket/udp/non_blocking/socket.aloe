@@ -22,22 +22,22 @@ struct NonBlockingUDPSocket{
     } 
 
     ##
-    # NonBlockingUDPSocket.recv_from_async()? -> Future([buffer, str])
+    # NonBlockingUDPSocket.recv_from()? -> Future([buffer, str])
     # reads maximal 1024 bytes, and returns a buffer, and the sender address.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [SocketRead]
     ##
-    async fun recv_from_async(this){
-        await this.__native_socket.recv_from_async()
+    async fun recv_from(this){
+        await this.__native_socket.recv_from()
     }
 
     ##
-    # NonBlockingUDPSocket.send_to_async(data: buffer, addr: str)? -> Future(int)
+    # NonBlockingUDPSocket.send_to(data: buffer, addr: str)? -> Future(int)
     # writes the content of "data" into addr, and returns the number of bytes written.
     # panics: [WrongArgumentCount, WrongArgumentType]
-    # errors: [SocketWrite]
+    # errors: [IllegalAddress,SocketWrite]
     ##
-    async fun send_to_async(this, data, addr){
-        await this.__native_socket.send_to_async(data, addr)
+    async fun send_to(this, data, addr){
+        await this.__native_socket.send_to(data, addr)
     }
 } 

@@ -1,11 +1,11 @@
-
+import {_time} from "std::_time";
 
 ##
 # time::now_as_millis() -> int
 # returns the milliseconds passed since Unix Epoch.
-# panics: []
+# panics: [WrongArgumentCount]
 # errors: []
 ##
 fun now_as_millis(){
-    __time()
+    _time()
 }

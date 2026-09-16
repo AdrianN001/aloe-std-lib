@@ -19,7 +19,7 @@ struct NonBlockingTCPConn{
     # NonBlockingTCPConn.write(data: buffer)? -> Future(int)
     # writes the content of "data" into the connection, and returns the number of bytes written.
     # panics: [WrongArgumentCount, WrongArgumentType]
-    # errors: [SocketRead]
+    # errors: [SocketWrite]
     ##
     fun write(this, data){
         this.__native_conn.write(data)

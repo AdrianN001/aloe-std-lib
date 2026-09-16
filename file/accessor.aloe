@@ -1,4 +1,5 @@
 import {File} from "@std::file/struct.aloe";
+import {_ntv} from "@std::_ntv";
 
 ##
 # file::open(path: str)? -> File
@@ -7,7 +8,7 @@ import {File} from "@std::file/struct.aloe";
 # errors: [FileOpening] 
 ##
 fun open(file_path){
-    let native = __ntv("File",file_path)?;
+    let native = _ntv("File",file_path)?;
     File(native)
 }
 
@@ -18,6 +19,6 @@ fun open(file_path){
 # errors: [FileOpening] 
 ##
 fun create(file_path){
-    let native = __ntv("File", file_path, true)?;
+    let native = _ntv("File", file_path, true)?;
     File(native)
 }

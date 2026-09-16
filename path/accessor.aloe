@@ -1,4 +1,5 @@
-import {Path} from "@std::path/struct.aloe"
+import {Path} from "@std::path/struct.aloe";
+import {_ntv} from "@std::_ntv";
 
 
 ##
@@ -8,6 +9,6 @@ import {Path} from "@std::path/struct.aloe"
 # errors: [PathResolve]
 ##
 fun open(path){
-    let native_path = __ntv("Path",path)?;
+    let native_path = _ntv("Path",path)?;
     Path(native_path)
 }

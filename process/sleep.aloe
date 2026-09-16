@@ -1,4 +1,4 @@
-
+import {_sleep, _sleep2} from "@std::_time";
 
 fun sleep(millis){
     __sleep(millis) 

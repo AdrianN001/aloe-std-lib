@@ -34,7 +34,7 @@ struct UDPSocket{
     ##
     # UDPSocket.recv_from()? -> [buffer, str]
     # reads maximal 1024 bytes, and returns a buffer, and the sender address.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [SocketRead]
     ##
     fun recv_from(this){
@@ -45,7 +45,7 @@ struct UDPSocket{
     # UDPSocket.send_to(data: buffer, addr: str)? -> int
     # writes the content of "data" into addr, and returns the number of bytes written.
     # panics: [WrongArgumentCount, WrongArgumentType]
-    # errors: [SocketWrite]
+    # errors: [IllegalAddress, SocketWrite]
     ##
     fun send_to(this, data, addr){
         this.__native_socket.send_to(data, addr)

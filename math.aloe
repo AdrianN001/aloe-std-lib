@@ -1,5 +1,0 @@
-import {
-    PI,
-    TAU,
-    e
-} from "@std::math/constants.aloe" into math;

@@ -1,4 +1,5 @@
 import {Path} from "@std::path/struct.aloe";
+import {_getenv, _setenv, _unsetenv, _get_current_dir, _get_home_dir, _get_temp_dir, _platform, _arch} from "@std::_os" into _os;
 
 
 ##
@@ -8,7 +9,7 @@ import {Path} from "@std::path/struct.aloe";
 # errros: [EnvironmentVariableNotFound]
 ##
 fun get_env(key){
-    __os_getenv(key)
+    _os::_getenv(key)
 }
 
 ##
@@ -18,7 +19,7 @@ fun get_env(key){
 # errors: []
 ##
 fun set_env(key, value){
-    __os_setenv(key, value)
+    _os::_setenv(key, value)
 }
 
 ##
@@ -28,7 +29,7 @@ fun set_env(key, value){
 # errors: []
 ##
 fun unset_env(key){
-    __os_unsetenv(key)
+    _os::_unsetenv(key)
 }
 
 ##
@@ -38,7 +39,7 @@ fun unset_env(key){
 # errors: [OS]
 ##
 fun current_dir(){
-    let native_path = __os_get_current_dir()?;
+    let native_path = _os::_get_current_dir()?;
     Path(native_path)
 }
 
@@ -49,7 +50,7 @@ fun current_dir(){
 # errors: [OS]
 ##
 fun home_dir(){
-    let native_path = __os_get_home_dir()?;
+    let native_path = _os::_get_home_dir()?;
     Path(native_path)
 }
 
@@ -60,7 +61,7 @@ fun home_dir(){
 # errors: []
 ##
 fun temp_dir(){
-    let native_path = __os_get_temp_dir();
+    let native_path = _os::_get_temp_dir();
     Path(native_path)
 }
 
@@ -71,7 +72,7 @@ fun temp_dir(){
 # errors: []
 ##
 fun platform(){
-    __os_platform()
+    _os::_platform()
 }
 
 ##
@@ -81,5 +82,5 @@ fun platform(){
 # errors: []
 ##
 fun arch(){
-    __os_arch()
+    _os::_arch()
 }

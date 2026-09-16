@@ -20,8 +20,8 @@ struct File{
     ##
     # File.read()? -> str
     # reads the content of a file, and returns it as a 'str' value.
-    # panics: [WrongArgumentType, WrongArgumentCount]
-    # errors: [FileMode, FileIsClosed]
+    # panics: [WrongArgumentCount]
+    # errors: [FileMode, FileIsClosed, FileRead]
     ##
     fun read(this){
         this.__native_file.read();
@@ -30,8 +30,8 @@ struct File{
     ##
     # File.read_async()? -> Future(str)
     # reads the content of a file, and returns it as 'str' value.
-    # panics: [WrongArgumentType, WrongArgumentCount]
-    # errors: [FileMode, FileIsClosed]
+    # panics: [WrongArgumentCount]
+    # errors: [FileMode, FileIsClosed, FileRead]
     ##
     async fun read_async(this){
         await this.__native_file.read_async()
@@ -48,7 +48,7 @@ struct File{
     }
 
     ## 
-    # File.seek(int)? -> null
+    # File.seek(position: int)? -> null
     # sets the seek position of the file.
     # panics: [WrongArgumentCount, WrongArgumentType]
     # errors: [FileIsClosed, FileSeek]
@@ -61,6 +61,8 @@ struct File{
     ##
     # File.get_path()? -> Path
     # returns a Path object, pointing to the file.
+    # panics: [WrongArgumentCount]
+    # errors: [PathResolve]
     ##
     fun get_path(this){
         let native_path = this.__native_file.get_path()?;
@@ -71,7 +73,7 @@ struct File{
     ##
     # File.close()? -> null
     # closes the file.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [FileIsClosed]
     ##
     fun close(this){

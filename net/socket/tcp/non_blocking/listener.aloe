@@ -26,7 +26,7 @@ struct NonBlockingTCPListener{
     ##
     # NonBlockingTCPListener.accept()? -> Future(NonBlockingTCPConn)
     # returns a new tcp connection. 
-    # panics: [SocketAccept]
+    # panics: [WrongArgumentCount]
     # errors: [SocketAccept]
     ##
     async fun accept(this){

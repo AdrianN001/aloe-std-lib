@@ -1,5 +1,7 @@
 import {Command} from "@std::process/command/struct.aloe";
 
+import {_ntv} from "@std::_ntv";
+
 ##
 # command::new(program_path: str) -> Command
 # creates a new Command object for launching the program at program_path.
@@ -7,6 +9,6 @@ import {Command} from "@std::process/command/struct.aloe";
 # errors: []
 ##
 fun new(program_path){
-    let native_command = __ntv("Command",program_path);
+    let native_command = _ntv("Command",program_path);
     Command(native_command)
 }

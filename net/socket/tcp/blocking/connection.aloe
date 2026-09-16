@@ -9,7 +9,7 @@ struct TCPConn{
     ##
     # TCPConn.read()? -> buffer
     # reads maximal 1024 bytes, and returns it as a buffer.
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [SocketRead]
     ##
     fun read(this){
@@ -29,7 +29,7 @@ struct TCPConn{
     ##
     # TCPConn.close()? -> null
     # closes the connection
-    # panics: [WrongArgumentType, WrongArgumentCount]
+    # panics: [WrongArgumentCount]
     # errors: [SocketClose]
     ##
     fun close(this){
