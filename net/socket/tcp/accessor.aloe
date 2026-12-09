@@ -18,13 +18,24 @@ fun bind(addr, port){
 }
 
 ##
-# tcp::connect(addr, port: int)? -> TCPConn
+# tcp::connect(addr: str, port: int)? -> TCPConn
 # Connects to a TCP server on the given addr:port.
 # panics: [WrongArgumentCount, WrongArgumentType]
 # errors: [SocketConnect]
 ##
 fun connect(addr, port){
     let native_connection = _ntv("TCPSocket",addr, port)?;
+    TCPConn(native_connection)
+}
+
+##
+# tcp::connect_timeout(addr: str, port:int, timeout_ms: int)? -> TCPConn
+# Connects to a TCP server with a timeout on a the given addr:port.
+# panics: [WrongArgumentCount, WrongArgumentType]
+# errors: [SocketConnect]
+##
+fun connect_timeout(addr, port, timeout){
+    let native_connection = _ntv("TCPSocket", addr, port, timeout)?;
     TCPConn(native_connection)
 }
 
@@ -47,5 +58,16 @@ async fun bind_async(addr, port){
 ##
 async fun connect_async(addr, port){
     let native_connection = _ntv("ATCPSocket",addr, port)?;
+    NonBlockingTCPConn(native_connection)
+}
+
+##
+# tcp::conect_async_timeout(addr: str, port: int, timeout_ms: int)? -> Future(NonBlockingTCPConn)
+# Connects to a TCP Server with timeout on the given addr:port.
+# panics: [WrongArgumentCount, WrongArgumentType]
+# errors: [SocketConnect]
+##
+async fun connect_async_timeout(addr, port, timeout_ms){
+    let native_connection = _ntv("ATCPSocket", addr, port)?;
     NonBlockingTCPConn(native_connection)
 }
