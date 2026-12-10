@@ -1,6 +1,8 @@
 import {
     bind,
     connect,
+    connect_timeout
     bind_async,
-    connect_async
+    connect_async,
+    connect_async_timeout
 } from "@std::net/socket/tcp/tcp.aloe" into tcp;
