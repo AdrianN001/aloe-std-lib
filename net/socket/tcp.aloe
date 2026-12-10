@@ -1,7 +1,7 @@
 import {
     bind,
     connect,
-    connect_timeout
+    connect_timeout,
     bind_async,
     connect_async,
     connect_async_timeout
